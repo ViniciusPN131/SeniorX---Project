@@ -1,0 +1,1005 @@
+<service appName="TrustRide" domain="my_domain" name="my_service" version="${version}">
+    <commands>
+        <query name="helloWorld" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="who" type="string" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="helloWorldMessage" type="string" optional="false" multivalued="false"/>
+            </output>
+        </query>
+        <query name="findValidationByUserId" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="userId" type="string" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="validations" type="validation" optional="false" multivalued="true"/>
+            </output>
+        </query>
+        <action name="validateValidation" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="id" type="string" optional="false" multivalued="false"/>
+                <slot name="status" type="validationStatus" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="answer" type="string" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <action name="validateReservation" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="id" type="string" optional="false" multivalued="false"/>
+                <slot name="status" type="reservationStatus" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="answer" type="string" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <action name="updateUserEmail" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="appUserId" type="string" optional="false" multivalued="false"/>
+                <slot name="newEmail" type="string" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="newAppUser" type="appUser" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <action name="updateRideGroupName" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="rideGroupId" type="string" optional="false" multivalued="false"/>
+                <slot name="newName" type="string" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="newRideGroup" type="rideGroup" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <action name="updateRouteSeats" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="routeId" type="string" optional="false" multivalued="false"/>
+                <slot name="newTotalSeats" type="integer" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="newRoute" type="route" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <query name="getMetadata" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="metadataFormat" type="string" optional="true" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="metadata" type="string" optional="false" multivalued="false"/>
+            </output>
+        </query>
+        <action name="odata" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+        </action>
+        <action name="importAppUser" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="importConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="importJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <query name="exportAppUser" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="exportConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="exportJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </query>
+        <action name="importValidation" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="importConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="importJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <query name="exportValidation" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="exportConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="exportJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </query>
+        <action name="importAddress" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="importConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="importJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <query name="exportAddress" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="exportConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="exportJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </query>
+        <action name="importRideGroup" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="importConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="importJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </action>
+        <query name="exportRideGroup" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="config" type="exportConfig" optional="false" multivalued="false"/>
+            </input>
+            <output>
+                <slot name="exportJobId" type="string" optional="false" multivalued="false"/>
+            </output>
+        </query>
+        <query name="getDependencies" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <output>
+                <slot name="dependencies" type="dependency" optional="false" multivalued="true"/>
+            </output>
+        </query>
+        <create name="createAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="appUser"/>
+            <output type="appUser"/>
+        </create>
+        <createBulk name="createBulkAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="appUser" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="appUser"/>
+            <output type="appUser"/>
+        </createMerge>
+        <retrieve name="retrieveAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="appUser"/>
+        </retrieve>
+        <list name="listAppUser" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="appUser" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="appUser"/>
+            <output type="appUser"/>
+        </update>
+        <updateMerge name="updateMergeAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="appUser"/>
+            <output type="appUser"/>
+        </updateMerge>
+        <delete name="deleteAppUser" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="validation"/>
+            <output type="validation"/>
+        </create>
+        <createBulk name="createBulkValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="validation" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="validation"/>
+            <output type="validation"/>
+        </createMerge>
+        <retrieve name="retrieveValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="validation"/>
+        </retrieve>
+        <list name="listValidation" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="validation" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="validation"/>
+            <output type="validation"/>
+        </update>
+        <updateMerge name="updateMergeValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="validation"/>
+            <output type="validation"/>
+        </updateMerge>
+        <delete name="deleteValidation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="address"/>
+            <output type="address"/>
+        </create>
+        <createBulk name="createBulkAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="address" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="address"/>
+            <output type="address"/>
+        </createMerge>
+        <retrieve name="retrieveAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="address"/>
+        </retrieve>
+        <list name="listAddress" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="address" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="address"/>
+            <output type="address"/>
+        </update>
+        <updateMerge name="updateMergeAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="address"/>
+            <output type="address"/>
+        </updateMerge>
+        <delete name="deleteAddress" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="rideGroup"/>
+            <output type="rideGroup"/>
+        </create>
+        <createBulk name="createBulkRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="rideGroup" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="rideGroup"/>
+            <output type="rideGroup"/>
+        </createMerge>
+        <retrieve name="retrieveRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="rideGroup"/>
+        </retrieve>
+        <list name="listRideGroup" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="rideGroup" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="rideGroup"/>
+            <output type="rideGroup"/>
+        </update>
+        <updateMerge name="updateMergeRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="rideGroup"/>
+            <output type="rideGroup"/>
+        </updateMerge>
+        <delete name="deleteRideGroup" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="route"/>
+            <output type="route"/>
+        </create>
+        <createMerge name="createMergeRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="route"/>
+            <output type="route"/>
+        </createMerge>
+        <update name="updateRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="route"/>
+            <output type="route"/>
+        </update>
+        <updateMerge name="updateMergeRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="route"/>
+            <output type="route"/>
+        </updateMerge>
+        <retrieve name="retrieveRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+            <output type="route"/>
+        </retrieve>
+        <delete name="deleteRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+        </delete>
+        <list name="listRideGroup_Routes" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="route" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <create name="createRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="route"/>
+            <output type="route"/>
+        </create>
+        <createBulk name="createBulkRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="route" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="route"/>
+            <output type="route"/>
+        </createMerge>
+        <retrieve name="retrieveRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="route"/>
+        </retrieve>
+        <list name="listRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="route" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="route"/>
+            <output type="route"/>
+        </update>
+        <updateMerge name="updateMergeRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="route"/>
+            <output type="route"/>
+        </updateMerge>
+        <delete name="deleteRoute" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </create>
+        <createMerge name="createMergeRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </createMerge>
+        <update name="updateRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </update>
+        <updateMerge name="updateMergeRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </updateMerge>
+        <retrieve name="retrieveRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+            <output type="routeSchedule"/>
+        </retrieve>
+        <delete name="deleteRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+        </delete>
+        <list name="listRoute_RouteSchedules" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="routeSchedule" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <create name="createRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </create>
+        <createBulk name="createBulkRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="routeSchedule" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </createMerge>
+        <retrieve name="retrieveRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="routeSchedule"/>
+        </retrieve>
+        <list name="listRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="routeSchedule" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </update>
+        <updateMerge name="updateMergeRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </updateMerge>
+        <delete name="deleteRouteSchedule" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </create>
+        <createMerge name="createMergeRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </createMerge>
+        <update name="updateRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </update>
+        <updateMerge name="updateMergeRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="routeSchedule"/>
+            <output type="routeSchedule"/>
+        </updateMerge>
+        <retrieve name="retrieveRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+            <output type="routeSchedule"/>
+        </retrieve>
+        <delete name="deleteRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+        </delete>
+        <list name="listRoute_RouteScheduleRoute" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="routeSchedule" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <create name="createRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </create>
+        <createMerge name="createMergeRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </createMerge>
+        <update name="updateRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </update>
+        <updateMerge name="updateMergeRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </updateMerge>
+        <retrieve name="retrieveRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+            <output type="reservation"/>
+        </retrieve>
+        <delete name="deleteRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+        </delete>
+        <list name="listRouteSchedule_Reservations" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="reservation" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <create name="createReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </create>
+        <createBulk name="createBulkReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="entities" type="reservation" optional="false" multivalued="true"/>
+            </input>
+            <output>
+            </output>
+        </createBulk>
+        <createMerge name="createMergeReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </createMerge>
+        <retrieve name="retrieveReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+            <output type="reservation"/>
+        </retrieve>
+        <list name="listReservation" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="reservation" optional="false" multivalued="true"/>
+            </output>
+        </list>
+        <update name="updateReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </update>
+        <updateMerge name="updateMergeReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </updateMerge>
+        <delete name="deleteReservation" idempotent="false" extensionPoint="false" visibility="PUBLIC">
+            <input>
+                <slot name="id" type="string" format="uuid" optional="false" multivalued="false"/>
+            </input>
+        </delete>
+        <create name="createRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </create>
+        <createMerge name="createMergeRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </createMerge>
+        <update name="updateRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </update>
+        <updateMerge name="updateMergeRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="reservation"/>
+            <output type="reservation"/>
+        </updateMerge>
+        <retrieve name="retrieveRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+            <output type="reservation"/>
+        </retrieve>
+        <delete name="deleteRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input type="string" format="uuid"/>
+        </delete>
+        <list name="listRouteSchedule_ReservationRouteSchedule" idempotent="false" extensionPoint="false" visibility="PRIVATE">
+            <input>
+                <slot name="offset" type="integer" optional="false" multivalued="false"/>
+                <slot name="size" type="integer" optional="false" multivalued="false"/>
+                <slot name="orderBy" type="string" optional="false" multivalued="false"/>
+                <slot name="filter" type="string" optional="false" multivalued="false"/>
+                <slot name="displayFields" type="string" optional="false" multivalued="true"/>
+            </input>
+            <output>
+                <slot name="contents" type="reservation" optional="false" multivalued="true"/>
+            </output>
+        </list>
+    </commands>
+    <signals>
+    </signals>
+    <events>
+        <event name="serviceStarted" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="domain" type="string" optional="false" multivalued="false"/>
+                <slot name="service" type="string" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="notifyUserEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload type="notifyUserEventPayload"/>
+        </event>
+        <event name="importAppUserEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportAppUserEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="importValidationEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportValidationEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="importAddressEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportAddressEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="importRideGroupEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportRideGroupEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="importRouteEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportRouteEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="importRouteScheduleEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportRouteScheduleEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="importReservationEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="importEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+        <event name="exportReservationEvent" extensionPoint="false" visibility="PRIVATE">
+            <payload>
+                <slot name="eventpl" type="exportEventStatus" optional="false" multivalued="false"/>
+            </payload>
+        </event>
+    </events>
+    <records>
+        <record name="appUser">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="name" type="string" optional="false" multivalued="false"/>
+            <slot name="email" type="string" optional="false" multivalued="false" maxLength="254"/>
+            <slot name="password" type="string" optional="false" multivalued="false" secret="true"/>
+            <slot name="rideGroups" type="rideGroup" optional="true" multivalued="true"/>
+            <slot name="documents" type="validation" optional="true" multivalued="true"/>
+            <slot name="routes" type="route" optional="true" multivalued="true"/>
+            <slot name="reservations" type="reservation" optional="true" multivalued="true"/>
+        </record>
+        <record name="validation">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="appUser" type="appUser" optional="true" multivalued="false"/>
+            <slot name="validation" type="validationType" optional="false" multivalued="false"/>
+            <slot name="documentCode" type="string" optional="false" multivalued="false"/>
+            <slot name="status" type="validationStatus" optional="true" multivalued="false"/>
+            <slot name="validationDate" type="date" optional="true" multivalued="false"/>
+        </record>
+        <record name="address">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="street" type="string" optional="false" multivalued="false"/>
+            <slot name="number" type="integer" optional="false" multivalued="false"/>
+            <slot name="complement" type="string" optional="true" multivalued="false"/>
+            <slot name="neighborhood" type="string" optional="false" multivalued="false"/>
+            <slot name="city" type="string" optional="false" multivalued="false"/>
+            <slot name="state" type="string" optional="false" multivalued="false"/>
+            <slot name="country" type="string" optional="false" multivalued="false"/>
+            <slot name="zipCode" type="string" optional="false" multivalued="false"/>
+            <slot name="latitude" type="double" optional="true" multivalued="false"/>
+            <slot name="longitude" type="double" optional="true" multivalued="false"/>
+        </record>
+        <record name="rideGroup">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="name" type="string" optional="false" multivalued="false"/>
+            <slot name="destination" type="address" optional="true" multivalued="false"/>
+            <slot name="appUsers" type="appUser" optional="true" multivalued="true"/>
+            <slot name="admin" type="appUser" optional="true" multivalued="false"/>
+            <slot name="routes" type="route" optional="true" multivalued="true"/>
+        </record>
+        <record name="route">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="rideGroup" type="rideGroup" optional="true" multivalued="false"/>
+            <slot name="driver" type="appUser" optional="true" multivalued="false"/>
+            <slot name="origin" type="address" optional="true" multivalued="false"/>
+            <slot name="direction" type="direction" optional="false" multivalued="false"/>
+            <slot name="totalSeats" type="integer" optional="false" multivalued="false"/>
+            <slot name="routeSchedules" type="routeSchedule" optional="true" multivalued="true"/>
+            <slot name="createdAt" type="dateTime" optional="true" multivalued="false"/>
+        </record>
+        <record name="routeSchedule">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="route" type="route" optional="true" multivalued="false" readOnly="true"/>
+            <slot name="dayOfWeek" type="dayOfWeek" optional="false" multivalued="false"/>
+            <slot name="departureTime" type="time" optional="false" multivalued="false"/>
+            <slot name="reservations" type="reservation" optional="true" multivalued="true"/>
+        </record>
+        <record name="reservation">
+            <slot name="id" type="string" format="uuid" optional="true" multivalued="false"/>
+            <slot name="routeSchedule" type="routeSchedule" optional="true" multivalued="false" readOnly="true"/>
+            <slot name="passenger" type="appUser" optional="false" multivalued="false"/>
+            <slot name="status" type="reservationStatus" optional="true" multivalued="false"/>
+            <slot name="pickupPoint" type="address" optional="false" multivalued="false"/>
+        </record>
+        <record name="notifyUserEventPayload">
+            <slot name="notificationClass" type="string" optional="true" multivalued="false"/>
+            <slot name="notificationOrigin" type="string" optional="true" multivalued="false"/>
+            <slot name="notificationKind" type="userNotificationKind" optional="false" multivalued="false"/>
+            <slot name="notificationPriority" type="userNotificationPriority" optional="false" multivalued="false"/>
+            <slot name="notificationSubject" type="string" optional="false" multivalued="false"/>
+            <slot name="notificationContent" type="string" optional="false" multivalued="false"/>
+            <slot name="sourceDomain" type="string" optional="false" multivalued="false"/>
+            <slot name="sourceService" type="string" optional="false" multivalued="false"/>
+            <slot name="destinationUser" type="string" optional="false" multivalued="false"/>
+            <slot name="link" type="string" optional="true" multivalued="false"/>
+        </record>
+        <record name="emailNotifyUserEventPayload">
+            <slot name="notificationClass" type="string" optional="true" multivalued="false"/>
+            <slot name="notificationOrigin" type="string" optional="true" multivalued="false"/>
+            <slot name="notificationKind" type="userNotificationKind" optional="false" multivalued="false"/>
+            <slot name="notificationPriority" type="userNotificationPriority" optional="false" multivalued="false"/>
+            <slot name="notificationSubject" type="string" optional="false" multivalued="false"/>
+            <slot name="notificationContent" type="string" optional="false" multivalued="false"/>
+            <slot name="sourceDomain" type="string" optional="false" multivalued="false"/>
+            <slot name="sourceService" type="string" optional="false" multivalued="false"/>
+            <slot name="destinationUser" type="string" optional="false" multivalued="false"/>
+            <slot name="link" type="string" optional="true" multivalued="false"/>
+            <slot name="from" type="string" optional="false" multivalued="false"/>
+            <slot name="sendTo" type="string" optional="true" multivalued="true"/>
+            <slot name="format" type="eventEmailFormat" optional="true" multivalued="false"/>
+        </record>
+        <record name="pushNotifyUserEventPayload">
+            <slot name="notificationClass" type="string" optional="true" multivalued="false"/>
+            <slot name="notificationOrigin" type="string" optional="true" multivalued="false"/>
+            <slot name="notificationKind" type="userNotificationKind" optional="false" multivalued="false"/>
+            <slot name="notificationPriority" type="userNotificationPriority" optional="false" multivalued="false"/>
+            <slot name="notificationSubject" type="string" optional="false" multivalued="false"/>
+            <slot name="notificationContent" type="string" optional="false" multivalued="false"/>
+            <slot name="sourceDomain" type="string" optional="false" multivalued="false"/>
+            <slot name="sourceService" type="string" optional="false" multivalued="false"/>
+            <slot name="destinationUser" type="string" optional="false" multivalued="false"/>
+            <slot name="link" type="string" optional="true" multivalued="false"/>
+            <slot name="applicationId" type="string" optional="false" multivalued="false"/>
+        </record>
+        <record name="blobReference">
+            <slot name="domainName" type="string" optional="true" multivalued="false"/>
+            <slot name="serviceName" type="string" optional="true" multivalued="false"/>
+            <slot name="targetObjectId" type="string" optional="false" multivalued="false"/>
+            <slot name="targetCopyId" type="string" optional="true" multivalued="false"/>
+        </record>
+        <record name="basicErrorPayload">
+            <slot name="message" type="string" optional="true" multivalued="false"/>
+            <slot name="errorCode" type="string" optional="true" multivalued="false"/>
+        </record>
+        <record name="importError">
+            <slot name="errorType" type="errorType" optional="false" multivalued="false"/>
+            <slot name="lineNumber" type="integer" optional="false" multivalued="false"/>
+            <slot name="bean" type="string" optional="false" multivalued="false"/>
+            <slot name="message" type="string" optional="false" multivalued="false"/>
+            <slot name="exceptionClass" type="string" optional="false" multivalued="false"/>
+        </record>
+        <record name="fielddto">
+            <slot name="id" type="integer" optional="false" multivalued="false"/>
+            <slot name="name" type="string" optional="false" multivalued="false"/>
+            <slot name="fieldType" type="fieldType" optional="false" multivalued="false"/>
+            <slot name="start" type="integer" optional="true" multivalued="false"/>
+            <slot name="size" type="integer" optional="true" multivalued="false"/>
+            <slot name="maskPattern" type="string" optional="true" multivalued="false"/>
+        </record>
+        <record name="hookdto">
+            <slot name="hookFunction" type="hookFunction" optional="false" multivalued="false"/>
+            <slot name="script" type="string" optional="false" multivalued="false"/>
+        </record>
+        <record name="layoutdto">
+            <slot name="id" type="integer" optional="false" multivalued="false"/>
+            <slot name="description" type="string" optional="false" multivalued="false"/>
+            <slot name="fileFormat" type="fileFormat" optional="false" multivalued="false"/>
+            <slot name="errorStrategy" type="errorStrategy" optional="false" multivalued="false"/>
+            <slot name="delimiter" type="string" optional="true" multivalued="false"/>
+            <slot name="skipLines" type="integer" optional="false" multivalued="false"/>
+            <slot name="fields" type="fielddto" optional="false" multivalued="true"/>
+            <slot name="hooks" type="hookdto" optional="true" multivalued="true"/>
+        </record>
+        <record name="importReport">
+            <slot name="id" type="string" optional="false" multivalued="false"/>
+            <slot name="startTime" type="dateTime" optional="false" multivalued="false"/>
+            <slot name="endTime" type="dateTime" optional="false" multivalued="false"/>
+            <slot name="uri" type="string" optional="false" multivalued="false"/>
+            <slot name="beanClass" type="string" optional="false" multivalued="false"/>
+            <slot name="serviceClass" type="string" optional="false" multivalued="false"/>
+            <slot name="layout" type="layoutdto" optional="false" multivalued="false"/>
+            <slot name="sucessCount" type="integer" optional="false" multivalued="false"/>
+            <slot name="errorsCount" type="integer" optional="false" multivalued="false"/>
+            <slot name="filteredCount" type="integer" optional="false" multivalued="false"/>
+            <slot name="skippedCount" type="integer" optional="false" multivalued="false"/>
+            <slot name="importErrors" type="importError" optional="true" multivalued="true"/>
+        </record>
+        <record name="exportEventStatus">
+            <slot name="importerId" type="string" optional="false" multivalued="false"/>
+            <slot name="eventType" type="eventType" optional="false" multivalued="false"/>
+            <slot name="recordCount" type="integer" optional="false" multivalued="false"/>
+        </record>
+        <record name="importEventStatus">
+            <slot name="importerId" type="string" optional="false" multivalued="false"/>
+            <slot name="eventType" type="eventType" optional="false" multivalued="false"/>
+            <slot name="status" type="status" optional="false" multivalued="false"/>
+            <slot name="errorMessage" type="string" optional="true" multivalued="false"/>
+            <slot name="recordCount" type="integer" optional="false" multivalued="false"/>
+            <slot name="importReport" type="importReport" optional="true" multivalued="false"/>
+        </record>
+        <record name="exportConfig">
+            <slot name="uri" type="string" optional="false" multivalued="false"/>
+            <slot name="layout" type="layoutdto" optional="false" multivalued="false"/>
+            <slot name="async" type="boolean" optional="false" multivalued="false"/>
+            <slot name="errorStrategy" type="string" optional="false" multivalued="false"/>
+        </record>
+        <record name="importConfig">
+            <slot name="uri" type="string" optional="false" multivalued="false"/>
+            <slot name="layout" type="layoutdto" optional="false" multivalued="false"/>
+            <slot name="async" type="boolean" optional="false" multivalued="false"/>
+            <slot name="batchSize" type="integer" optional="false" multivalued="false"/>
+            <slot name="errorStrategy" type="errorStrategy" optional="false" multivalued="false"/>
+        </record>
+        <record name="dependency">
+            <slot name="domain" type="string" optional="false" multivalued="false"/>
+            <slot name="service" type="string" optional="false" multivalued="false"/>
+            <slot name="version" type="string" optional="false" multivalued="false"/>
+        </record>
+    </records>
+    <enumerations>
+        <enumeration name="validationType">
+            <value name="CPF"/>
+            <value name="CNH"/>
+        </enumeration>
+        <enumeration name="validationStatus">
+            <value name="APPROVED"/>
+            <value name="REJECTED"/>
+            <value name="PENDING"/>
+        </enumeration>
+        <enumeration name="reservationStatus">
+            <value name="CONFIRMED"/>
+            <value name="CANCELLED"/>
+            <value name="PENDING"/>
+        </enumeration>
+        <enumeration name="direction">
+            <value name="TO_DESTINATION"/>
+            <value name="FROM_DESTINATION"/>
+        </enumeration>
+        <enumeration name="dayOfWeek">
+            <value name="MONDAY"/>
+            <value name="TUESDAY"/>
+            <value name="WEDNESDAY"/>
+            <value name="THURSDAY"/>
+            <value name="FRIDAY"/>
+            <value name="SATURDAY"/>
+            <value name="SUNDAY"/>
+        </enumeration>
+        <enumeration name="userNotificationKind">
+            <value name="Operational"/>
+            <value name="Management"/>
+            <value name="News"/>
+        </enumeration>
+        <enumeration name="userNotificationPriority">
+            <value name="Error"/>
+            <value name="Alert"/>
+            <value name="None"/>
+        </enumeration>
+        <enumeration name="eventEmailFormat">
+            <value name="HTML"/>
+            <value name="PLAIN_TEXT"/>
+        </enumeration>
+        <enumeration name="fieldType">
+            <value name="BINARY"/>
+            <value name="BOOLEAN"/>
+            <value name="DATE"/>
+            <value name="DATETIME"/>
+            <value name="LOCALDATETIME"/>
+            <value name="DOUBLE"/>
+            <value name="ENUM"/>
+            <value name="INTEGER"/>
+            <value name="MONEY"/>
+            <value name="STRING"/>
+            <value name="TIME"/>
+        </enumeration>
+        <enumeration name="fileFormat">
+            <value name="CSV"/>
+            <value name="FLAT"/>
+            <value name="JSON"/>
+            <value name="XML"/>
+        </enumeration>
+        <enumeration name="hookFunction">
+            <value name="BEFORE_PARSE"/>
+            <value name="BEFORE_CONVERSION"/>
+            <value name="ON_ERROR"/>
+            <value name="VALIDATE"/>
+        </enumeration>
+        <enumeration name="eventType">
+            <value name="CHUNK"/>
+            <value name="DOWNLOAD"/>
+            <value name="ERROR"/>
+            <value name="FINISH"/>
+            <value name="START"/>
+        </enumeration>
+        <enumeration name="errorStrategy">
+            <value name="CALL_SCRIPT"/>
+            <value name="IGNORE"/>
+            <value name="STOP"/>
+        </enumeration>
+        <enumeration name="status">
+            <value name="DONE"/>
+            <value name="DONE_WITH_ERRORS"/>
+            <value name="DOWNLOADING"/>
+            <value name="ERROR"/>
+            <value name="NOT_STARTED"/>
+            <value name="RUNNING"/>
+        </enumeration>
+        <enumeration name="errorType">
+            <value name="CONVERT_ERROR"/>
+            <value name="SERVICE_ERROR"/>
+        </enumeration>
+    </enumerations>
+</service>

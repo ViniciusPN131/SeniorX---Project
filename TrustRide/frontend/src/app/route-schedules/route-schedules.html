@@ -1,0 +1,20 @@
+<div class="table-container">
+  <button class="home-button" routerLink="/">Home</button>
+  <h2>Route Schedules</h2>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Carregando cronogramas...
+  </div>
+
+  <table *ngIf="!loading && !errorMessage">
+    <thead><tr><th>Day of Week</th><th>Departure Time</th><th>ID</th></tr></thead>
+    <tbody>
+    <tr *ngFor="let s of schedules">
+      <td>{{ s.dayOfWeek }}</td>
+      <td>{{ s.departureTime }}</td>
+      <td>{{ s.id }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

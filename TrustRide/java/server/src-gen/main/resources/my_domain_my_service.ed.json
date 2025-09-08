@@ -1,0 +1,2402 @@
+{
+	"version": "0.0.1",
+	"edlVersion": "31.1.1",
+	"app": "TrustRide",
+	"domain": "my_domain",
+	"service": "my_service",
+	"enumType": "string",
+	"enumerations": {
+		"dayOfWeek": {
+			"name": "dayOfWeek",
+			"values": [
+				"MONDAY",
+				"TUESDAY",
+				"WEDNESDAY",
+				"THURSDAY",
+				"FRIDAY",
+				"SATURDAY",
+				"SUNDAY"
+			]
+		}
+		,"direction": {
+			"name": "direction",
+			"values": [
+				"TO_DESTINATION",
+				"FROM_DESTINATION"
+			]
+		}
+		,"reservationStatus": {
+			"name": "reservationStatus",
+			"values": [
+				"CONFIRMED",
+				"CANCELLED",
+				"PENDING"
+			]
+		}
+		,"validationStatus": {
+			"name": "validationStatus",
+			"values": [
+				"APPROVED",
+				"REJECTED",
+				"PENDING"
+			]
+		}
+		,"validationType": {
+			"name": "validationType",
+			"values": [
+				"CPF",
+				"CNH"
+			]
+		}
+	},
+	"entities": {
+		"appUser": {
+			"id": "id",
+			"name": "appUser",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"name": {
+					"name": "name",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"email": {
+					"name": "email",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false,
+					"maxLength": 254
+				},
+				"password": {
+					"name": "password",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"rideGroups": {
+					"name": "rideGroups",
+					"type": "rideGroup",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				},
+				"documents": {
+					"name": "documents",
+					"type": "validation",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				},
+				"routes": {
+					"name": "routes",
+					"type": "route",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				},
+				"reservations": {
+					"name": "reservations",
+					"type": "reservation",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "name",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "email",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "password",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"name",
+					"email",
+					"password"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "name",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "email",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "password",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"name",
+					"email",
+					"password"
+				]
+			},
+			"relationships": {
+				"route": [
+					{
+						"type": "aggregation",
+						"attribute": "routes",
+						"ownerEntity": "appUser",
+						"entityName": "route",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "direction",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "totalSeats",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "createdAt",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"direction",
+								"totalSeats",
+								"createdAt"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "direction",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "totalSeats",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "createdAt",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"direction",
+								"totalSeats",
+								"createdAt"
+							]
+						}
+					}
+				]
+				,"reservation": [
+					{
+						"type": "aggregation",
+						"attribute": "reservations",
+						"ownerEntity": "appUser",
+						"entityName": "reservation",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"status"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"status"
+							]
+						}
+					}
+				]
+				,"rideGroup": [
+					{
+						"type": "aggregation",
+						"attribute": "rideGroups",
+						"ownerEntity": "rideGroup",
+						"entityName": "rideGroup",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name"
+							]
+						}
+					}
+				]
+				,"validation": [
+					{
+						"type": "aggregation",
+						"attribute": "documents",
+						"ownerEntity": "appUser",
+						"entityName": "validation",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "validation",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "documentCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "validationDate",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"validation",
+								"documentCode",
+								"status",
+								"validationDate"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "validation",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "documentCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "validationDate",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"validation",
+								"documentCode",
+								"status",
+								"validationDate"
+							]
+						}
+					}
+				]
+			}
+		},
+		"validation": {
+			"id": "id",
+			"name": "validation",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"appUser": {
+					"name": "appUser",
+					"type": "appUser",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"validation": {
+					"name": "validation",
+					"type": "validationType",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"documentCode": {
+					"name": "documentCode",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"status": {
+					"name": "status",
+					"type": "validationStatus",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"validationDate": {
+					"name": "validationDate",
+					"type": "date",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "validation",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "documentCode",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "status",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "validationDate",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"validation",
+					"documentCode",
+					"status",
+					"validationDate"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "validation",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "documentCode",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "status",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "validationDate",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"validation",
+					"documentCode",
+					"status",
+					"validationDate"
+				]
+			},
+			"relationships": {
+				"appUser": [
+					{
+						"type": "aggregation",
+						"attribute": "appUser",
+						"ownerEntity": "validation",
+						"entityName": "appUser",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						}
+					}
+				]
+			}
+		},
+		"address": {
+			"id": "id",
+			"name": "address",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"street": {
+					"name": "street",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"number": {
+					"name": "number",
+					"type": "integer",
+					"thousandSeparator": ".",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"complement": {
+					"name": "complement",
+					"type": "string",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"neighborhood": {
+					"name": "neighborhood",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"city": {
+					"name": "city",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"state": {
+					"name": "state",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"country": {
+					"name": "country",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"zipCode": {
+					"name": "zipCode",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"latitude": {
+					"name": "latitude",
+					"type": "double",
+					"thousandSeparator": ".",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"longitude": {
+					"name": "longitude",
+					"type": "double",
+					"thousandSeparator": ".",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "street",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "number",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "complement",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "neighborhood",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "city",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "state",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "country",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "zipCode",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "latitude",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "longitude",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"street",
+					"number",
+					"complement",
+					"neighborhood",
+					"city",
+					"state",
+					"country",
+					"zipCode",
+					"latitude",
+					"longitude"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "street",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "number",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "complement",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "neighborhood",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "city",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "state",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "country",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "zipCode",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "latitude",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "longitude",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"street",
+					"number",
+					"complement",
+					"neighborhood",
+					"city",
+					"state",
+					"country",
+					"zipCode",
+					"latitude",
+					"longitude"
+				]
+			}
+		},
+		"rideGroup": {
+			"id": "id",
+			"name": "rideGroup",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"name": {
+					"name": "name",
+					"type": "string",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"destination": {
+					"name": "destination",
+					"type": "address",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"appUsers": {
+					"name": "appUsers",
+					"type": "appUser",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				},
+				"admin": {
+					"name": "admin",
+					"type": "appUser",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"routes": {
+					"name": "routes",
+					"type": "route",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "name",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"name"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "name",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"name"
+				]
+			},
+			"relationships": {
+				"appUser": [
+					{
+						"type": "aggregation",
+						"attribute": "appUsers",
+						"ownerEntity": "rideGroup",
+						"entityName": "appUser",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						}
+					}
+					,{
+						"type": "aggregation",
+						"attribute": "admin",
+						"ownerEntity": "rideGroup",
+						"entityName": "appUser",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						}
+					}
+				]
+				,"address": [
+					{
+						"type": "aggregation",
+						"attribute": "destination",
+						"ownerEntity": "rideGroup",
+						"entityName": "address",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "street",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "number",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "complement",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "neighborhood",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "city",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "state",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "country",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "zipCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "latitude",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "longitude",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"street",
+								"number",
+								"complement",
+								"neighborhood",
+								"city",
+								"state",
+								"country",
+								"zipCode",
+								"latitude",
+								"longitude"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "street",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "number",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "complement",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "neighborhood",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "city",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "state",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "country",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "zipCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "latitude",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "longitude",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"street",
+								"number",
+								"complement",
+								"neighborhood",
+								"city",
+								"state",
+								"country",
+								"zipCode",
+								"latitude",
+								"longitude"
+							]
+						}
+					}
+				]
+				,"route": [
+					{
+						"type": "composition",
+						"attribute": "routes",
+						"ownerEntity": "rideGroup",
+						"entityName": "route",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "direction",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "totalSeats",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "createdAt",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"direction",
+								"totalSeats",
+								"createdAt"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "direction",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "totalSeats",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "createdAt",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"direction",
+								"totalSeats",
+								"createdAt"
+							]
+						}
+					}
+				]
+			}
+		},
+		"route": {
+			"id": "id",
+			"name": "route",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"rideGroup": {
+					"name": "rideGroup",
+					"type": "rideGroup",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"driver": {
+					"name": "driver",
+					"type": "appUser",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"origin": {
+					"name": "origin",
+					"type": "address",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"direction": {
+					"name": "direction",
+					"type": "direction",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"totalSeats": {
+					"name": "totalSeats",
+					"type": "integer",
+					"thousandSeparator": ".",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"routeSchedules": {
+					"name": "routeSchedules",
+					"type": "routeSchedule",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				},
+				"createdAt": {
+					"name": "createdAt",
+					"type": "dateTime",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "direction",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "totalSeats",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "createdAt",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"direction",
+					"totalSeats",
+					"createdAt"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "direction",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "totalSeats",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "createdAt",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"direction",
+					"totalSeats",
+					"createdAt"
+				]
+			},
+			"relationships": {
+				"appUser": [
+					{
+						"type": "aggregation",
+						"attribute": "driver",
+						"ownerEntity": "appUser",
+						"entityName": "appUser",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						}
+					}
+				]
+				,"address": [
+					{
+						"type": "aggregation",
+						"attribute": "origin",
+						"ownerEntity": "route",
+						"entityName": "address",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "street",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "number",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "complement",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "neighborhood",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "city",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "state",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "country",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "zipCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "latitude",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "longitude",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"street",
+								"number",
+								"complement",
+								"neighborhood",
+								"city",
+								"state",
+								"country",
+								"zipCode",
+								"latitude",
+								"longitude"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "street",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "number",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "complement",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "neighborhood",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "city",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "state",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "country",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "zipCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "latitude",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "longitude",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"street",
+								"number",
+								"complement",
+								"neighborhood",
+								"city",
+								"state",
+								"country",
+								"zipCode",
+								"latitude",
+								"longitude"
+							]
+						}
+					}
+				]
+				,"routeSchedule": [
+					{
+						"type": "composition",
+						"attribute": "routeSchedules",
+						"ownerEntity": "route",
+						"entityName": "routeSchedule",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "dayOfWeek",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "departureTime",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"dayOfWeek",
+								"departureTime"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "dayOfWeek",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "departureTime",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"dayOfWeek",
+								"departureTime"
+							]
+						}
+					}
+					,{
+						"type": "composition",
+						"attribute": "routeScheduleRoute",
+						"ownerEntity": "route",
+						"entityName": "routeSchedule",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "dayOfWeek",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "departureTime",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"dayOfWeek",
+								"departureTime"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "dayOfWeek",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "departureTime",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"dayOfWeek",
+								"departureTime"
+							]
+						}
+					}
+				]
+			}
+		},
+		"routeSchedule": {
+			"id": "id",
+			"name": "routeSchedule",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"route": {
+					"name": "route",
+					"type": "route",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"dayOfWeek": {
+					"name": "dayOfWeek",
+					"type": "dayOfWeek",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"departureTime": {
+					"name": "departureTime",
+					"type": "time",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"reservations": {
+					"name": "reservations",
+					"type": "reservation",
+					"optional": true,
+					"hidden": false,
+					"multivalued": true,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "dayOfWeek",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "departureTime",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"dayOfWeek",
+					"departureTime"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "dayOfWeek",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "departureTime",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"dayOfWeek",
+					"departureTime"
+				]
+			},
+			"relationships": {
+				"reservation": [
+					{
+						"type": "composition",
+						"attribute": "reservations",
+						"ownerEntity": "routeSchedule",
+						"entityName": "reservation",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"status"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"status"
+							]
+						}
+					}
+					,{
+						"type": "composition",
+						"attribute": "reservationRouteSchedule",
+						"ownerEntity": "routeSchedule",
+						"entityName": "reservation",
+						"optional": true,
+						"filterDependent": false,
+						"multivalued": true,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"status"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "status",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"status"
+							]
+						}
+					}
+				]
+			}
+		},
+		"reservation": {
+			"id": "id",
+			"name": "reservation",
+			"customizable": true,
+			"external": false,
+			"slots": {
+				"id": {
+					"name": "id",
+					"type": "string",
+					"format": "uuid",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"routeSchedule": {
+					"name": "routeSchedule",
+					"type": "routeSchedule",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": true
+				},
+				"passenger": {
+					"name": "passenger",
+					"type": "appUser",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"status": {
+					"name": "status",
+					"type": "reservationStatus",
+					"optional": true,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				},
+				"pickupPoint": {
+					"name": "pickupPoint",
+					"type": "address",
+					"optional": false,
+					"hidden": false,
+					"multivalued": false,
+					"readOnly": false
+				}
+			},
+			"lookup": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "status",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"status"
+				]
+			},
+			"advancedSearch": {
+				"searchFields": [
+					{
+						"name": "id",
+						"optional": true,
+						"multiple": false
+					},
+					{
+						"name": "status",
+						"optional": true,
+						"multiple": false
+					}
+				],
+				"displayFields": [
+					"id",
+					"status"
+				]
+			},
+			"relationships": {
+				"appUser": [
+					{
+						"type": "aggregation",
+						"attribute": "passenger",
+						"ownerEntity": "appUser",
+						"entityName": "appUser",
+						"optional": false,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "name",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "email",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "password",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"name",
+								"email",
+								"password"
+							]
+						}
+					}
+				]
+				,"address": [
+					{
+						"type": "aggregation",
+						"attribute": "pickupPoint",
+						"ownerEntity": "reservation",
+						"entityName": "address",
+						"optional": false,
+						"filterDependent": false,
+						"multivalued": false,
+						"lookup": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "street",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "number",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "complement",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "neighborhood",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "city",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "state",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "country",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "zipCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "latitude",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "longitude",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"street",
+								"number",
+								"complement",
+								"neighborhood",
+								"city",
+								"state",
+								"country",
+								"zipCode",
+								"latitude",
+								"longitude"
+							]
+						},
+						"advancedSearch": {
+							"searchFields": [
+								{
+									"name": "id",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "street",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "number",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "complement",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "neighborhood",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "city",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "state",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "country",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "zipCode",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "latitude",
+									"optional": true,
+									"multiple": false
+								},
+								{
+									"name": "longitude",
+									"optional": true,
+									"multiple": false
+								}
+							],
+							"displayFields": [
+								"id",
+								"street",
+								"number",
+								"complement",
+								"neighborhood",
+								"city",
+								"state",
+								"country",
+								"zipCode",
+								"latitude",
+								"longitude"
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"translations": {
+		"my_domain.my_service.address": "Entidade que representa um endereço",
+		"my_domain.my_service.address_id": "ID único do endereço",
+		"my_domain.my_service.address_street": "Nome da rua",
+		"my_domain.my_service.address_number": "Número do endereço",
+		"my_domain.my_service.address_complement": "Complemento do endereço",
+		"my_domain.my_service.address_neighborhood": "Bairro",
+		"my_domain.my_service.address_city": "Cidade",
+		"my_domain.my_service.address_state": "Estado",
+		"my_domain.my_service.address_country": "País",
+		"my_domain.my_service.address_zip_code": "CEP",
+		"my_domain.my_service.address_latitude": "Coordenada de latitude",
+		"my_domain.my_service.address_longitude": "Coordenada de longitude",
+		"my_domain.my_service.app_user": "Entidade que representa um usuário do sistema",
+		"my_domain.my_service.app_user_id": "ID único do usuário",
+		"my_domain.my_service.app_user_name": "Nome completo do usuário",
+		"my_domain.my_service.app_user_email": "Endereço de email do usuário",
+		"my_domain.my_service.app_user_password": "Senha do usuário (criptografada)",
+		"my_domain.my_service.app_user_ride_groups": "Grupos aos quais o usuário pertence",
+		"my_domain.my_service.app_user_documents": "Documentos de validação do usuário",
+		"my_domain.my_service.app_user_routes": "Rotas em que o usuário é motorista",
+		"my_domain.my_service.app_user_reservations": "Reservas feitas pelo usuário",
+		"my_domain.my_service.day_of_week_monday": "",
+		"my_domain.my_service.day_of_week_tuesday": "",
+		"my_domain.my_service.day_of_week_wednesday": "",
+		"my_domain.my_service.day_of_week_thursday": "",
+		"my_domain.my_service.day_of_week_friday": "",
+		"my_domain.my_service.day_of_week_saturday": "",
+		"my_domain.my_service.day_of_week_sunday": "",
+		"my_domain.my_service.direction_todestination": "",
+		"my_domain.my_service.direction_fromdestination": "",
+		"my_domain.my_service.reservation": "Entidade que representa uma reserva",
+		"my_domain.my_service.reservation_id": "ID único da reserva",
+		"my_domain.my_service.reservation_route_schedule": "Rota para a qual a reserva foi feita",
+		"my_domain.my_service.reservation_passenger": "Passageiro que fez a reserva",
+		"my_domain.my_service.reservation_status": "Status atual da reserva",
+		"my_domain.my_service.reservation_pickup_point": "Endereços de parada da rota",
+		"my_domain.my_service.reservation_status_confirmed": "",
+		"my_domain.my_service.reservation_status_cancelled": "",
+		"my_domain.my_service.reservation_status_pending": "",
+		"my_domain.my_service.ride_group": "Entidade que representa um grupo de usuários",
+		"my_domain.my_service.ride_group_id": "ID único do grupo",
+		"my_domain.my_service.ride_group_name": "Nome do grupo",
+		"my_domain.my_service.ride_group_destination": "Endereço de destino do grupo",
+		"my_domain.my_service.ride_group_app_users": "Usuários membros do grupo",
+		"my_domain.my_service.ride_group_admin": "Administrador/criador do grupo",
+		"my_domain.my_service.ride_group_routes": "Rotas do grupo",
+		"my_domain.my_service.route": "Entidade que representa uma rota",
+		"my_domain.my_service.route_id": "ID único da rota",
+		"my_domain.my_service.route_ride_group": "Grupo associado à rota",
+		"my_domain.my_service.route_driver": "Motorista responsável pela rota",
+		"my_domain.my_service.route_origin": "Endereço de origem da rota",
+		"my_domain.my_service.route_direction": "Direção da rota",
+		"my_domain.my_service.route_total_seats": "Total de assentos disponíveis",
+		"my_domain.my_service.route_route_schedules": "Cronogramas da rota",
+		"my_domain.my_service.route_created_at": "Data de criação da rota",
+		"my_domain.my_service.route_schedule": "Entidade que representa o cronograma de uma rota",
+		"my_domain.my_service.route_schedule_id": "ID único do cronograma",
+		"my_domain.my_service.route_schedule_route": "Rota associada ao cronograma",
+		"my_domain.my_service.route_schedule_day_of_week": "Dia da semana para a rota",
+		"my_domain.my_service.route_schedule_departure_time": "Horário de partida",
+		"my_domain.my_service.route_schedule_reservations": "Reservas para a rota",
+		"my_domain.my_service.validation": "Entidade que representa uma validação de documento",
+		"my_domain.my_service.validation_id": "ID único da validação",
+		"my_domain.my_service.validation_app_user": "Usuário associado à validação",
+		"my_domain.my_service.validation_validation": "Tipo de validação",
+		"my_domain.my_service.validation_document_code": "Numero do documento para validação",
+		"my_domain.my_service.validation_status": "Status atual da validação",
+		"my_domain.my_service.validation_validation_date": "Data da validação",
+		"my_domain.my_service.validation_status_approved": "",
+		"my_domain.my_service.validation_status_rejected": "",
+		"my_domain.my_service.validation_status_pending": "",
+		"my_domain.my_service.validation_type_cpf": "",
+		"my_domain.my_service.validation_type_cnh": ""
+	}
+}

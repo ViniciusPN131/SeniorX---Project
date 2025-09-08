@@ -1,0 +1,32 @@
+<div class="table-container">
+  <button class="home-button" routerLink="/">Home</button>
+  <h2>Validations</h2>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Carregando validações...
+  </div>
+
+  <table *ngIf="!loading && !errorMessage">
+    <thead>
+    <tr>
+      <th>Validation</th>
+      <th>Document Code</th>
+      <th>Status</th>
+      <th>Validation Date</th>
+      <th>ID</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let v of validations">
+      <td>{{ v.validation }}</td>
+      <td>{{ v.documentCode }}</td>
+      <td>{{ v.status }}</td>
+      <td>{{ v.validationDate }}</td>
+      <td>{{ v.id }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

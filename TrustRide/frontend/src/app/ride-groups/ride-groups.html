@@ -1,0 +1,19 @@
+<div class="table-container">
+  <button class="home-button" routerLink="/">Home</button>
+  <h2>Ride Groups</h2>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Carregando grupos...
+  </div>
+
+  <table *ngIf="!loading && !errorMessage">
+    <thead><tr><th>Name</th><th>ID</th></tr></thead>
+    <tbody>
+    <tr *ngFor="let g of groups">
+      <td>{{ g.name }}</td>
+      <td>{{ g.id }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

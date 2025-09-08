@@ -1,0 +1,12 @@
+<!-- GENERATED ENTITIES: 2025-09-08 11:21:31:147 -->
+<class>br.com.senior.mydomain.myservice.AppUserEntity</class>
+<class>br.com.senior.mydomain.myservice.AppUser_DocumentsEntity</class>
+<class>br.com.senior.mydomain.myservice.AppUser_RoutesEntity</class>
+<class>br.com.senior.mydomain.myservice.AppUser_ReservationsEntity</class>
+<class>br.com.senior.mydomain.myservice.ValidationEntity</class>
+<class>br.com.senior.mydomain.myservice.AddressEntity</class>
+<class>br.com.senior.mydomain.myservice.RideGroupEntity</class>
+<class>br.com.senior.mydomain.myservice.RideGroup_AppUsersEntity</class>
+<class>br.com.senior.mydomain.myservice.RouteEntity</class>
+<class>br.com.senior.mydomain.myservice.RouteScheduleEntity</class>
+<class>br.com.senior.mydomain.myservice.ReservationEntity</class>

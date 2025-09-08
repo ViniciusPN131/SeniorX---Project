@@ -1,0 +1,33 @@
+<div class="table-container">
+
+  <button class="home-button" routerLink="/">Home</button>
+
+  <h2>App Users</h2>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Carregando usuários...
+  </div>
+
+  <!-- Erro -->
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <!-- Tabela -->
+  <table *ngIf="!loading && !errorMessage">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{ user.id }}</td>
+      <td>{{ user.name }}</td>
+      <td>{{ user.email }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>

@@ -1,0 +1,176 @@
+{
+  "domainDescription": "my_domain",
+  "domain": "my_domain",
+  "service": "my_service",
+  "description": "Aplicação GoDev",
+  "resources": [
+    {
+      "name": "appUser",
+      "label": "platform.authorization.my_domain_my_service_entities_appuser_label",
+      "description": "platform.authorization.my_domain_my_service_entities_appuser_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/appUser",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_appuser_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_appuser_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_appuser_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_appuser_action_visualizar_label"
+        }
+      ]
+    },
+    {
+      "name": "validation",
+      "label": "platform.authorization.my_domain_my_service_entities_validation_label",
+      "description": "platform.authorization.my_domain_my_service_entities_validation_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/validation",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_validation_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_validation_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_validation_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_validation_action_visualizar_label"
+        }
+      ]
+    },
+    {
+      "name": "address",
+      "label": "platform.authorization.my_domain_my_service_entities_address_label",
+      "description": "platform.authorization.my_domain_my_service_entities_address_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/address",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_address_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_address_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_address_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_address_action_visualizar_label"
+        }
+      ]
+    },
+    {
+      "name": "rideGroup",
+      "label": "platform.authorization.my_domain_my_service_entities_ridegroup_label",
+      "description": "platform.authorization.my_domain_my_service_entities_ridegroup_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/rideGroup",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_ridegroup_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_ridegroup_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_ridegroup_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_ridegroup_action_visualizar_label"
+        }
+      ]
+    },
+    {
+      "name": "route",
+      "label": "platform.authorization.my_domain_my_service_entities_route_label",
+      "description": "platform.authorization.my_domain_my_service_entities_route_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/route",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_route_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_route_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_route_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_route_action_visualizar_label"
+        }
+      ]
+    },
+    {
+      "name": "routeSchedule",
+      "label": "platform.authorization.my_domain_my_service_entities_routeschedule_label",
+      "description": "platform.authorization.my_domain_my_service_entities_routeschedule_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/routeSchedule",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_routeschedule_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_routeschedule_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_routeschedule_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_routeschedule_action_visualizar_label"
+        }
+      ]
+    },
+    {
+      "name": "reservation",
+      "label": "platform.authorization.my_domain_my_service_entities_reservation_label",
+      "description": "platform.authorization.my_domain_my_service_entities_reservation_description",
+      "URI": "res://senior.com.br/my_domain/my_service/entities/reservation",
+      "actions" : [
+        {
+          "name": "Incluir",
+          "label": "platform.authorization.my_domain_my_service_entities_reservation_action_incluir_label"
+        },
+        {
+          "name": "Editar",
+          "label": "platform.authorization.my_domain_my_service_entities_reservation_action_editar_label"
+        },
+        {
+          "name": "Excluir",
+          "label": "platform.authorization.my_domain_my_service_entities_reservation_action_excluir_label"
+        },
+        {
+          "name": "Visualizar",
+          "label": "platform.authorization.my_domain_my_service_entities_reservation_action_visualizar_label"
+        }
+      ]
+    }
+  ]
+}

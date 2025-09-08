@@ -1,0 +1,56 @@
+.home-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #1976d2, #42a5f5);
+  font-family: 'Arial', sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+.home-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 3rem 4rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  max-width: 90vw;
+}
+
+.home-card h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.home-card p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Grid de botões */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.buttons-grid button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #1976d2;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.buttons-grid button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+}

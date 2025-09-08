@@ -1,0 +1,12 @@
+br\com\senior\mydomain\myservice\group\RideGroupCustomRepositoryImpl.class
+br\com\senior\mydomain\myservice\reservation\ReservationRepository.class
+br\com\senior\mydomain\myservice\validation\ValidateValidationHandlerImpl.class
+br\com\senior\mydomain\myservice\validation\ValidationRepository.class
+br\com\senior\mydomain\myservice\validation\ValidationCustomRepositoryImpl.class
+br\com\senior\mydomain\myservice\validation\ValidationCustomRepository.class
+br\com\senior\mydomain\myservice\route\RouteCustomRepositoryImpl.class
+br\com\senior\mydomain\myservice\HelloWorldImpl.class
+br\com\senior\mydomain\myservice\user\AppUserCustomRepositoryImpl.class
+br\com\senior\mydomain\myservice\validation\ValidationService.class
+br\com\senior\mydomain\myservice\user\AppUserCustomRepository.class
+br\com\senior\TrustRideServer.class

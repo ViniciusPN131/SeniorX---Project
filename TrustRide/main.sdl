@@ -1,0 +1,242 @@
+domain my_domain
+
+service my_service {
+    endpoints {
+        // add actions, queries, events and signals here
+        query helloWorld {
+            in {
+                who : string
+            }
+            out {
+                helloWorldMessage : string
+            }
+        }
+
+        query findValidationByUserId {
+            in {
+                userId: string
+            }
+            out {
+                validations: validation*
+            }
+
+        }
+
+        action validateValidation {
+            in {
+                id: string
+                status: validationStatus
+            }
+            out {
+                answer: string
+            }
+        }
+
+        action validateReservation {
+            in {
+                id: string
+                status: reservationStatus
+            }
+            out {
+                answer: string
+            }
+        }
+
+        action updateUserEmail {
+            in {
+                appUserId: string
+                newEmail: string
+            }
+            out {
+                newAppUser: appUser
+            }
+        }
+
+        action updateRideGroupName {
+            in {
+                rideGroupId: string
+                newName: string
+            }
+            out {
+                newRideGroup: rideGroup
+            }
+        }
+
+        action updateRouteSeats {
+            in {
+                routeId: string
+                newTotalSeats: integer
+            }
+            out {
+                newRoute: route
+            }
+        }
+
+    }
+
+    types {
+        // define records and enumerations here
+        enumeration validationType {
+            CPF
+            CNH
+        }
+
+        enumeration validationStatus {
+            APPROVED
+            REJECTED
+            PENDING
+        }
+
+        enumeration reservationStatus {
+            CONFIRMED
+            CANCELLED
+            PENDING
+        }
+
+        enumeration direction {
+            TO_DESTINATION
+            FROM_DESTINATION
+        }
+
+        enumeration dayOfWeek {
+            MONDAY
+            TUESDAY
+            WEDNESDAY
+            THURSDAY
+            FRIDAY
+            SATURDAY
+            SUNDAY
+        }
+    }
+
+    entities {
+
+        "Entidade que representa um usuário do sistema"
+        entity appUser {
+            "ID único do usuário"
+            id: uuid?
+            "Nome completo do usuário"
+            name: string
+            "Endereço de email do usuário"
+            email: string(254)
+            "Senha do usuário (criptografada)"
+            password: string secret
+            "Grupos aos quais o usuário pertence"
+            rideGroups: rideGroup?*
+            "Documentos de validação do usuário"
+            documents: validation?*
+            "Rotas em que o usuário é motorista"
+            routes: route?*
+            "Reservas feitas pelo usuário"
+            reservations: reservation?*
+        }
+
+        "Entidade que representa uma validação de documento"
+        entity validation {
+            "ID único da validação"
+            id: uuid?
+            "Usuário associado à validação"
+            appUser: appUser?
+            "Tipo de validação"
+            validation: validationType
+            "Numero do documento para validação"
+            documentCode: string
+            "Status atual da validação"
+            status: validationStatus?
+            "Data da validação"
+            validationDate: date?
+        }
+
+        "Entidade que representa um endereço"
+        entity address {
+            "ID único do endereço"
+            id: uuid?
+            "Nome da rua"
+            street: string
+            "Número do endereço"
+            number: integer
+            "Complemento do endereço"
+            complement: string?
+            "Bairro"
+            neighborhood: string
+            "Cidade"
+            city: string
+            "Estado"
+            state: string
+            "País"
+            country: string
+            "CEP"
+            zipCode: string
+            "Coordenada de latitude"
+            latitude: double?
+            "Coordenada de longitude"
+            longitude: double?
+        }
+
+        "Entidade que representa um grupo de usuários"
+        entity rideGroup {
+            "ID único do grupo"
+            id: uuid?
+            "Nome do grupo"
+            name: string
+            "Endereço de destino do grupo"
+            destination: address?
+            "Usuários membros do grupo"
+            appUsers: appUser?*
+            "Administrador/criador do grupo"
+            admin: appUser?
+            "Rotas do grupo"
+            routes: route?*
+        }
+
+        "Entidade que representa uma rota"
+        entity route {
+            "ID único da rota"
+            id: uuid?
+            "Grupo associado à rota"
+            rideGroup: rideGroup?
+            "Motorista responsável pela rota"
+            driver: appUser?
+            "Endereço de origem da rota"
+            origin: address?
+            "Direção da rota"
+            direction: direction
+            "Total de assentos disponíveis"
+            totalSeats: integer
+            "Cronogramas da rota"
+            routeSchedules: routeSchedule?*
+            "Data de criação da rota"
+            createdAt: dateTime?
+        }
+
+        "Entidade que representa o cronograma de uma rota"
+        entity routeSchedule {
+            "ID único do cronograma"
+            id: uuid?
+            "Rota associada ao cronograma"
+            route: route readOnly  // composição (owner no EDL)
+            "Dia da semana para a rota"
+            dayOfWeek: dayOfWeek
+            "Horário de partida"
+            departureTime: time
+            "Reservas para a rota"
+            reservations: reservation?*
+        }
+
+        "Entidade que representa uma reserva"
+        entity reservation {
+            "ID único da reserva"
+            id: uuid?
+            "Rota para a qual a reserva foi feita"
+            routeSchedule: routeSchedule readOnly  // composição (owner no EDL)
+            "Passageiro que fez a reserva"
+            passenger: appUser
+            "Status atual da reserva"
+            status: reservationStatus?
+            "Endereços de parada da rota"
+            pickupPoint: address
+        }
+
+    }
+
+}

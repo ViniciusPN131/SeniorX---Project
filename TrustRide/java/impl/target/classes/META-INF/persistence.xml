@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1" xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+    <persistence-unit name="service" transaction-type="RESOURCE_LOCAL">
+        <!-- GENERATED ENTITIES: 2025-09-04 14:31:46:950 -->
+        <class>br.com.senior.mydomain.myservice.AppUserEntity</class>
+        <class>br.com.senior.mydomain.myservice.AppUser_DocumentsEntity</class>
+        <class>br.com.senior.mydomain.myservice.AppUser_RoutesEntity</class>
+        <class>br.com.senior.mydomain.myservice.AppUser_ReservationsEntity</class>
+        <class>br.com.senior.mydomain.myservice.ValidationEntity</class>
+        <class>br.com.senior.mydomain.myservice.AddressEntity</class>
+        <class>br.com.senior.mydomain.myservice.RideGroupEntity</class>
+        <class>br.com.senior.mydomain.myservice.RideGroup_AppUsersEntity</class>
+        <class>br.com.senior.mydomain.myservice.RouteEntity</class>
+        <class>br.com.senior.mydomain.myservice.RouteScheduleEntity</class>
+        <class>br.com.senior.mydomain.myservice.ReservationEntity</class>
+        <properties>
+            <property name="hibernate.show_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>

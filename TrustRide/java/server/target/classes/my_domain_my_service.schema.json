@@ -1,0 +1,680 @@
+{
+    "id": "my_domain.my_service",
+    "properties": {
+        "appUser" : {
+        	"type" : "object",
+        	"id" : "appUser",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"name" : {
+            		"type": "string"
+            	},
+            	"email" : {
+            		"type": "string",
+            		"maxLength": 254
+            	},
+            	"password" : {
+            		"type": "string"
+            	},
+            	"rideGroups" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/rideGroup"
+            		}
+            	},
+            	"documents" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/validation"
+            		}
+            	},
+            	"routes" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/route"
+            		}
+            	},
+            	"reservations" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/reservation"
+            		}
+            	}
+        	},
+        	"required" : ["name","email","password"]
+        }
+        ,
+        "validation" : {
+        	"type" : "object",
+        	"id" : "validation",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"appUser" : {
+            		"$ref": "#/properties/appUser"
+            	},
+            	"validation" : {
+            		"type": "string",
+            		"enum": ["CPF","CNH"]
+            	},
+            	"documentCode" : {
+            		"type": "string"
+            	},
+            	"status" : {
+            		"type": "string",
+            		"enum": ["APPROVED","REJECTED","PENDING"]
+            	},
+            	"validationDate" : {
+            		"type": "string",
+            		"format": "date"
+            	}
+        	},
+        	"required" : ["validation","documentCode"]
+        }
+        ,
+        "address" : {
+        	"type" : "object",
+        	"id" : "address",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"street" : {
+            		"type": "string"
+            	},
+            	"number" : {
+            		"type": "integer"
+            	},
+            	"complement" : {
+            		"type": "string"
+            	},
+            	"neighborhood" : {
+            		"type": "string"
+            	},
+            	"city" : {
+            		"type": "string"
+            	},
+            	"state" : {
+            		"type": "string"
+            	},
+            	"country" : {
+            		"type": "string"
+            	},
+            	"zipCode" : {
+            		"type": "string"
+            	},
+            	"latitude" : {
+            		"type": "number",
+            		"format": "double"
+            	},
+            	"longitude" : {
+            		"type": "number",
+            		"format": "double"
+            	}
+        	},
+        	"required" : ["street","number","neighborhood","city","state","country","zipCode"]
+        }
+        ,
+        "rideGroup" : {
+        	"type" : "object",
+        	"id" : "rideGroup",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"name" : {
+            		"type": "string"
+            	},
+            	"destination" : {
+            		"$ref": "#/properties/address"
+            	},
+            	"appUsers" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/appUser"
+            		}
+            	},
+            	"admin" : {
+            		"$ref": "#/properties/appUser"
+            	},
+            	"routes" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/route"
+            		}
+            	}
+        	},
+        	"required" : ["name"]
+        }
+        ,
+        "route" : {
+        	"type" : "object",
+        	"id" : "route",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"rideGroup" : {
+            		"$ref": "#/properties/rideGroup"
+            	},
+            	"driver" : {
+            		"$ref": "#/properties/appUser"
+            	},
+            	"origin" : {
+            		"$ref": "#/properties/address"
+            	},
+            	"direction" : {
+            		"type": "string",
+            		"enum": ["TO_DESTINATION","FROM_DESTINATION"]
+            	},
+            	"totalSeats" : {
+            		"type": "integer"
+            	},
+            	"routeSchedules" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/routeSchedule"
+            		}
+            	},
+            	"createdAt" : {
+            		"type": "string",
+            		"format": "date-time"
+            	}
+        	},
+        	"required" : ["direction","totalSeats"]
+        }
+        ,
+        "routeSchedule" : {
+        	"type" : "object",
+        	"id" : "routeSchedule",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"route" : {
+            		"$ref": "#/properties/route"
+            	},
+            	"dayOfWeek" : {
+            		"type": "string",
+            		"enum": ["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY","SUNDAY"]
+            	},
+            	"departureTime" : {
+            		"type": "string",
+            		"format": "time",
+            	},
+            	"reservations" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/reservation"
+            		}
+            	}
+        	},
+        	"required" : ["dayOfWeek","departureTime"]
+        }
+        ,
+        "reservation" : {
+        	"type" : "object",
+        	"id" : "reservation",
+        	"properties" : {
+            	"id" : {
+            		"type": "string",
+            		"format": "uuid"
+            	},
+            	"routeSchedule" : {
+            		"$ref": "#/properties/routeSchedule"
+            	},
+            	"passenger" : {
+            		"$ref": "#/properties/appUser"
+            	},
+            	"status" : {
+            		"type": "string",
+            		"enum": ["CONFIRMED","CANCELLED","PENDING"]
+            	},
+            	"pickupPoint" : {
+            		"$ref": "#/properties/address"
+            	}
+        	},
+        	"required" : ["passenger","pickupPoint"]
+        }
+        ,
+        "notifyUserEventPayload" : {
+        	"type" : "object",
+        	"id" : "notifyUserEventPayload",
+        	"properties" : {
+            	"notificationClass" : {
+            		"type": "string"
+            	},
+            	"notificationOrigin" : {
+            		"type": "string"
+            	},
+            	"notificationKind" : {
+            		"type": "string",
+            		"enum": ["Operational","Management","News"]
+            	},
+            	"notificationPriority" : {
+            		"type": "string",
+            		"enum": ["Error","Alert","None"]
+            	},
+            	"notificationSubject" : {
+            		"type": "string"
+            	},
+            	"notificationContent" : {
+            		"type": "string"
+            	},
+            	"sourceDomain" : {
+            		"type": "string"
+            	},
+            	"sourceService" : {
+            		"type": "string"
+            	},
+            	"destinationUser" : {
+            		"type": "string"
+            	},
+            	"link" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["notificationKind","notificationPriority","notificationSubject","notificationContent","sourceDomain","sourceService","destinationUser"]
+        }
+        ,
+        "emailNotifyUserEventPayload" : {
+        	"type" : "object",
+        	"id" : "emailNotifyUserEventPayload",
+        	"properties" : {
+            	"notificationClass" : {
+            		"type": "string"
+            	},
+            	"notificationOrigin" : {
+            		"type": "string"
+            	},
+            	"notificationKind" : {
+            		"type": "string",
+            		"enum": ["Operational","Management","News"]
+            	},
+            	"notificationPriority" : {
+            		"type": "string",
+            		"enum": ["Error","Alert","None"]
+            	},
+            	"notificationSubject" : {
+            		"type": "string"
+            	},
+            	"notificationContent" : {
+            		"type": "string"
+            	},
+            	"sourceDomain" : {
+            		"type": "string"
+            	},
+            	"sourceService" : {
+            		"type": "string"
+            	},
+            	"destinationUser" : {
+            		"type": "string"
+            	},
+            	"link" : {
+            		"type": "string"
+            	},
+            	"from" : {
+            		"type": "string"
+            	},
+            	"sendTo" : {
+            		"type": "array",
+            		"items": {
+            		  "type": "string"
+            		}
+            	},
+            	"format" : {
+            		"type": "string",
+            		"enum": ["HTML","PLAIN_TEXT"]
+            	}
+        	},
+        	"required" : ["notificationKind","notificationPriority","notificationSubject","notificationContent","sourceDomain","sourceService","destinationUser","from"]
+        }
+        ,
+        "pushNotifyUserEventPayload" : {
+        	"type" : "object",
+        	"id" : "pushNotifyUserEventPayload",
+        	"properties" : {
+            	"notificationClass" : {
+            		"type": "string"
+            	},
+            	"notificationOrigin" : {
+            		"type": "string"
+            	},
+            	"notificationKind" : {
+            		"type": "string",
+            		"enum": ["Operational","Management","News"]
+            	},
+            	"notificationPriority" : {
+            		"type": "string",
+            		"enum": ["Error","Alert","None"]
+            	},
+            	"notificationSubject" : {
+            		"type": "string"
+            	},
+            	"notificationContent" : {
+            		"type": "string"
+            	},
+            	"sourceDomain" : {
+            		"type": "string"
+            	},
+            	"sourceService" : {
+            		"type": "string"
+            	},
+            	"destinationUser" : {
+            		"type": "string"
+            	},
+            	"link" : {
+            		"type": "string"
+            	},
+            	"applicationId" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["notificationKind","notificationPriority","notificationSubject","notificationContent","sourceDomain","sourceService","destinationUser","applicationId"]
+        }
+        ,
+        "blobReference" : {
+        	"type" : "object",
+        	"id" : "blobReference",
+        	"properties" : {
+            	"domainName" : {
+            		"type": "string"
+            	},
+            	"serviceName" : {
+            		"type": "string"
+            	},
+            	"targetObjectId" : {
+            		"type": "string"
+            	},
+            	"targetCopyId" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["targetObjectId"]
+        }
+        ,
+        "basicErrorPayload" : {
+        	"type" : "object",
+        	"id" : "basicErrorPayload",
+        	"properties" : {
+            	"message" : {
+            		"type": "string"
+            	},
+            	"errorCode" : {
+            		"type": "string"
+            	}
+        	}}
+        ,
+        "importError" : {
+        	"type" : "object",
+        	"id" : "importError",
+        	"properties" : {
+            	"errorType" : {
+            		"type": "string",
+            		"enum": ["CONVERT_ERROR","SERVICE_ERROR"]
+            	},
+            	"lineNumber" : {
+            		"type": "integer"
+            	},
+            	"bean" : {
+            		"type": "string"
+            	},
+            	"message" : {
+            		"type": "string"
+            	},
+            	"exceptionClass" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["errorType","lineNumber","bean","message","exceptionClass"]
+        }
+        ,
+        "fielddto" : {
+        	"type" : "object",
+        	"id" : "fielddto",
+        	"properties" : {
+            	"id" : {
+            		"type": "integer"
+            	},
+            	"name" : {
+            		"type": "string"
+            	},
+            	"fieldType" : {
+            		"type": "string",
+            		"enum": ["BINARY","BOOLEAN","DATE","DATETIME","LOCALDATETIME","DOUBLE","ENUM","INTEGER","MONEY","STRING","TIME"]
+            	},
+            	"start" : {
+            		"type": "integer"
+            	},
+            	"size" : {
+            		"type": "integer"
+            	},
+            	"maskPattern" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["id","name","fieldType"]
+        }
+        ,
+        "hookdto" : {
+        	"type" : "object",
+        	"id" : "hookdto",
+        	"properties" : {
+            	"hookFunction" : {
+            		"type": "string",
+            		"enum": ["BEFORE_PARSE","BEFORE_CONVERSION","ON_ERROR","VALIDATE"]
+            	},
+            	"script" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["hookFunction","script"]
+        }
+        ,
+        "layoutdto" : {
+        	"type" : "object",
+        	"id" : "layoutdto",
+        	"properties" : {
+            	"id" : {
+            		"type": "integer"
+            	},
+            	"description" : {
+            		"type": "string"
+            	},
+            	"fileFormat" : {
+            		"type": "string",
+            		"enum": ["CSV","FLAT","JSON","XML"]
+            	},
+            	"errorStrategy" : {
+            		"type": "string",
+            		"enum": ["CALL_SCRIPT","IGNORE","STOP"]
+            	},
+            	"delimiter" : {
+            		"type": "string"
+            	},
+            	"skipLines" : {
+            		"type": "integer"
+            	},
+            	"fields" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/fielddto"
+            		  , "minimum": 1
+            		}
+            	},
+            	"hooks" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/hookdto"
+            		}
+            	}
+        	},
+        	"required" : ["id","description","fileFormat","errorStrategy","skipLines","fields"]
+        }
+        ,
+        "importReport" : {
+        	"type" : "object",
+        	"id" : "importReport",
+        	"properties" : {
+            	"id" : {
+            		"type": "string"
+            	},
+            	"startTime" : {
+            		"type": "string",
+            		"format": "date-time"
+            	},
+            	"endTime" : {
+            		"type": "string",
+            		"format": "date-time"
+            	},
+            	"uri" : {
+            		"type": "string"
+            	},
+            	"beanClass" : {
+            		"type": "string"
+            	},
+            	"serviceClass" : {
+            		"type": "string"
+            	},
+            	"layout" : {
+            		"$ref": "#/properties/layoutdto"
+            	},
+            	"sucessCount" : {
+            		"type": "integer"
+            	},
+            	"errorsCount" : {
+            		"type": "integer"
+            	},
+            	"filteredCount" : {
+            		"type": "integer"
+            	},
+            	"skippedCount" : {
+            		"type": "integer"
+            	},
+            	"importErrors" : {
+            		"type": "array",
+            		"items": {
+            		  "$ref": "#/properties/importError"
+            		}
+            	}
+        	},
+        	"required" : ["id","startTime","endTime","uri","beanClass","serviceClass","layout","sucessCount","errorsCount","filteredCount","skippedCount"]
+        }
+        ,
+        "exportEventStatus" : {
+        	"type" : "object",
+        	"id" : "exportEventStatus",
+        	"properties" : {
+            	"importerId" : {
+            		"type": "string"
+            	},
+            	"eventType" : {
+            		"type": "string",
+            		"enum": ["CHUNK","DOWNLOAD","ERROR","FINISH","START"]
+            	},
+            	"recordCount" : {
+            		"type": "integer"
+            	}
+        	},
+        	"required" : ["importerId","eventType","recordCount"]
+        }
+        ,
+        "importEventStatus" : {
+        	"type" : "object",
+        	"id" : "importEventStatus",
+        	"properties" : {
+            	"importerId" : {
+            		"type": "string"
+            	},
+            	"eventType" : {
+            		"type": "string",
+            		"enum": ["CHUNK","DOWNLOAD","ERROR","FINISH","START"]
+            	},
+            	"status" : {
+            		"type": "string",
+            		"enum": ["DONE","DONE_WITH_ERRORS","DOWNLOADING","ERROR","NOT_STARTED","RUNNING"]
+            	},
+            	"errorMessage" : {
+            		"type": "string"
+            	},
+            	"recordCount" : {
+            		"type": "integer"
+            	},
+            	"importReport" : {
+            		"$ref": "#/properties/importReport"
+            	}
+        	},
+        	"required" : ["importerId","eventType","status","recordCount"]
+        }
+        ,
+        "exportConfig" : {
+        	"type" : "object",
+        	"id" : "exportConfig",
+        	"properties" : {
+            	"uri" : {
+            		"type": "string"
+            	},
+            	"layout" : {
+            		"$ref": "#/properties/layoutdto"
+            	},
+            	"async" : {
+            		"type": "boolean"
+            	},
+            	"errorStrategy" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["uri","layout","async","errorStrategy"]
+        }
+        ,
+        "importConfig" : {
+        	"type" : "object",
+        	"id" : "importConfig",
+        	"properties" : {
+            	"uri" : {
+            		"type": "string"
+            	},
+            	"layout" : {
+            		"$ref": "#/properties/layoutdto"
+            	},
+            	"async" : {
+            		"type": "boolean"
+            	},
+            	"batchSize" : {
+            		"type": "integer"
+            	},
+            	"errorStrategy" : {
+            		"type": "string",
+            		"enum": ["CALL_SCRIPT","IGNORE","STOP"]
+            	}
+        	},
+        	"required" : ["uri","layout","async","batchSize","errorStrategy"]
+        }
+        ,
+        "dependency" : {
+        	"type" : "object",
+        	"id" : "dependency",
+        	"properties" : {
+            	"domain" : {
+            		"type": "string"
+            	},
+            	"service" : {
+            		"type": "string"
+            	},
+            	"version" : {
+            		"type": "string"
+            	}
+        	},
+        	"required" : ["domain","service","version"]
+        }
+    }
+}

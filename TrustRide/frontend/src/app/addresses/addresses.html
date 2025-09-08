@@ -1,0 +1,29 @@
+<div class="table-container">
+  <button class="home-button" routerLink="/">Home</button>
+  <h2>Addresses</h2>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Carregando endereços...
+  </div>
+
+  <table *ngIf="!loading && !errorMessage">
+    <thead>
+    <tr>
+      <th>Street</th><th>Number</th><th>Neighborhood</th><th>City</th><th>State</th><th>Country</th><th>ZIP</th><th>ID</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let a of addresses">
+      <td>{{ a.street }}</td>
+      <td>{{ a.number }}</td>
+      <td>{{ a.neighborhood }}</td>
+      <td>{{ a.city }}</td>
+      <td>{{ a.state }}</td>
+      <td>{{ a.country }}</td>
+      <td>{{ a.zipCode }}</td>
+      <td>{{ a.id }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

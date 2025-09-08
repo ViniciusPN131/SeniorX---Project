@@ -1,0 +1,19 @@
+<div class="table-container">
+  <button class="home-button" routerLink="/">Home</button>
+  <h2>Reservations</h2>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    Carregando reservas...
+  </div>
+
+  <table *ngIf="!loading && !errorMessage">
+    <thead><tr><th>Status</th><th>ID</th></tr></thead>
+    <tbody>
+    <tr *ngFor="let r of reservations">
+      <td>{{ r.status }}</td>
+      <td>{{ r.id }}</td>
+    </tr>
+    </tbody>
+  </table>
+</div>

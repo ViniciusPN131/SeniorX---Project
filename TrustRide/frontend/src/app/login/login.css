@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+  position: fixed;   /* cobre toda a tela */
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 9999;     /* garante que fique acima de tudo */
+}
+
+.login-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1976d2;
+}
+
+.login-card {
+  background-color: #fff;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  color: #333;
+  max-width: 400px;
+  width: 100%;
+}
+
+.login-card button {
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #1976d2;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.login-card button:hover {
+  background-color: #1565c0;
+  transform: translateY(-2px);
+}
+
+.error {
+  color: #ff4d4f;
+  margin-top: 1rem;
+}
+.home-button {
+  margin-bottom: 1rem;
+  padding: 0.5rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #1976d2;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.home-button:hover {
+  background-color: #1565c0;
+}
+.loading {
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #1976d2;
+  text-align: center;
+}
